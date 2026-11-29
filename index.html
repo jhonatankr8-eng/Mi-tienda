@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json">
+<title>Mi Tienda · Cosméticos</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div><small>INVENTARIO</small><h1>Mi Tienda</h1></div><button id="roleBtn" class="ghost">Modo: Administrador</button></header>
+<main>
+<section class="stats"><div><b id="count">0</b><span>Productos</span></div><div><b id="categories">0</b><span>Categorías</span></div></section>
+<div class="search"><input id="search" placeholder="Buscar producto, marca o código…"><button id="scanBtn">Escanear</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="toolbar"><h2>Productos</h2><button id="addBtn">＋ Agregar</button></div>
+<div id="products" class="products"></div>
+</main>
+<dialog id="editor"><form method="dialog" id="productForm">
+<div class="modalhead"><h2 id="formTitle">Nuevo producto</h2><button class="ghost" value="cancel">✕</button></div>
+<label>Nombre del producto<input id="name" required placeholder="Ej. Labial matte"></label>
+<label>Marca<input id="brand" placeholder="Ej. Maybelline"></label>
+<label>Categoría<select id="category"><option>Maquillaje</option><option>Cuidado facial</option><option>Cuidado capilar</option><option>Perfumería</option><option>Cuidado corporal</option><option>Uñas y accesorios</option></select></label>
+<label>Precio<input id="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+<label>Códigos de barras (separados por coma)<input id="barcodes" placeholder="Opcional"></label>
+<label>Foto del producto<input id="photo" type="file" accept="image/*" capture="environment"></label>
+<div class="actions"><button value="cancel" class="secondary">Cancelar</button><button id="saveBtn" value="default">Guardar producto</button></div>
+</form></dialog>
+<dialog id="scanner"><div class="modalhead"><h2>Escanear código</h2><button id="closeScan" class="ghost">✕</button></div><video id="video" playsinline></video><p id="scanStatus">Apunta la cámara al código de barras.</p></dialog>
+<script src="app.js"></script>
+</body></html>
